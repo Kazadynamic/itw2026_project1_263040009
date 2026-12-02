@@ -1,10 +1,14 @@
+/* IMPORT FONT TULISAN TANGAN (Opsional: Tambahkan di <head> HTML agar lebih maksimal) */
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Patrick+Hand&display=swap');
+
 :root {
-  /* Warna Latar */
+  /* Warna Latar (Kertas Kraft & Spidol) */
   --surface-page: #ECCEA8;
+  --surface-paper-card: #FAF3E6; /* Tambahan warna kertas catatan terang */
   --surface-secondary-hover: #A98585;
   --bg-card: #FF9808;
 
-  /* Warna Teks */
+  /* Warna Teks (Tinta Pena & Pensil) */
   --text-heading: #2B2B2B;
   --text-body: #3A3A3A;
   --text-muted: #242424;
@@ -13,19 +17,22 @@
   --action-primary-bg: #FF9808;
   --action-primary-hover: #E08200;
   --action-primary-text: #2B2B2B;
-  --action-secondary-border: #8C6D6D;
+  --action-secondary-border: #2B2B2B;
 
-  /* Warna Border & Aksen */
-  --border-about: #494848;
-  --border-skill: #494848;
+  /* Warna Border & Aksen Tinta */
+  --border-ink: #2B2B2B;
   --accent-color: #2B2B2B;
+  --tape-color: rgba(255, 255, 255, 0.55);
 
-  /* Tata Letak & Tipografi */
-  --font-main: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --radius-control: 8px;
-  --radius-md: 12px;
-  --space-gap: 1.5rem;
+  /* Tata Letak & Tipografi Sketchbook */
+  --font-heading: 'Architects Daughter', 'Comic Sans MS', cursive, sans-serif;
+  --font-main: 'Patrick Hand', system-ui, -apple-system, sans-serif;
+  --space-gap: 1.75rem;
   --container-padding: 8%;
+
+  /* Bentuk Garis Tangan Asimetris */
+  --sketch-border-box: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --sketch-border-btn: 15px 225px 15px 255px / 255px 15px 225px 15px;
 }
 
 /* DASAR */
@@ -41,17 +48,25 @@ html {
 
 body {
   font-family: var(--font-main);
+  font-size: 1.15rem;
   background-color: var(--surface-page);
+  /* Tekstur Kertas Titik (Dot-Grid Sketchbook) */
+  background-image: radial-gradient(rgba(43, 43, 43, 0.22) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
   color: var(--text-body);
-  line-height: 1.6;
+  line-height: 1.65;
   min-height: 100vh;
+}
+
+h1, h2, h3, .nav-logo {
+  font-family: var(--font-heading);
 }
 
 main {
   width: 100%;
 }
 
-/* NAVBAR */
+/* NAVBAR - Gaya Pembatas Buku / Penggaris */
 header {
   position: sticky;
   top: 0;
@@ -61,7 +76,8 @@ header {
 .navbar {
   background-color: #FF9808;
   padding: 15px 50px;
-  border-bottom: 2px solid #141414;
+  border-bottom: 3px solid var(--border-ink);
+  box-shadow: 0 4px 0 rgba(43, 43, 43, 0.2);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -69,40 +85,45 @@ header {
 
 .navbar .nav-logo {
   color: var(--text-heading);
-  font-size: 24px;
+  font-size: 26px;
   text-decoration: none;
   letter-spacing: 1px;
   font-weight: 800;
+  transform: rotate(-1.5deg);
+  display: inline-block;
 }
 
 .navbar .nav-menu {
   display: flex;
   list-style: none;
-  gap: 25px;
+  gap: 28px;
 }
 
 .navbar .nav-menu li a {
   color: var(--text-heading);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
   position: relative;
+  letter-spacing: 0.5px;
 }
 
+/* Coretan garis bawah saat hover */
 .navbar .nav-menu li a::after {
   content: '';
   position: absolute;
   width: 0;
-  height: 2px;
-  left: 0;
+  height: 3px;
+  left: -2px;
   bottom: -4px;
-  background-color: #0f1012;
-  transition: width 0.3s;
+  background-color: var(--border-ink);
+  border-radius: 50%;
+  transition: width 0.25s ease;
 }
 
 .navbar .nav-menu li a:hover::after {
-  width: 100%;
+  width: 105%;
 }
 
 /* HERO SECTION */
@@ -111,9 +132,9 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 3rem;
-  min-height: 90vh;
+  min-height: 88vh;
   padding: 4rem var(--container-padding);
-  background-color: var(--surface-page);
+  background-color: transparent; /* Agar dot-grid body terlihat */
 }
 
 .hero-content {
@@ -121,85 +142,123 @@ header {
 }
 
 .hero-content h1 {
-  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
   font-weight: 800;
   color: var(--text-heading);
-  line-height: 1.15;
+  line-height: 1.2;
   margin-bottom: 1.25rem;
-  letter-spacing: -0.02em;
+  /* Efek Stabilo Oranye di bawah teks */
+  text-shadow: 2px 2px 0px rgba(255, 152, 8, 0.5);
 }
 
 .hero-content p {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   color: var(--text-body);
   line-height: 1.75;
   margin-bottom: 2.25rem;
+  background-color: var(--surface-paper-card);
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--border-ink);
+  border-radius: var(--sketch-border-box);
+  box-shadow: 5px 5px 0px var(--border-ink);
 }
 
-/* Tombol Aksi */
+/* Tombol Aksi Sketsa */
 .hero-actions {
   display: flex;
-  gap: 1rem;
+  gap: 1.25rem;
   flex-wrap: wrap;
 }
 
 .hero-actions a {
   display: inline-block;
-  padding: 0.875rem 1.75rem;
-  font-size: 1rem;
+  padding: 0.85rem 1.85rem;
+  font-size: 1.15rem;
   font-weight: 700;
   text-decoration: none;
-  border-radius: var(--radius-control);
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  border-radius: var(--sketch-border-btn);
+  box-shadow: 4px 4px 0px var(--border-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
 }
 
 .btn-primary {
   background-color: var(--action-primary-bg);
   color: var(--action-primary-text);
-  border: 2px solid #2B2B2B;
+  border: 2.5px solid var(--border-ink);
 }
 
 .btn-primary:hover {
   background-color: var(--action-primary-hover);
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px) rotate(-1deg);
+  box-shadow: 6px 6px 0px var(--border-ink);
+}
+
+.btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--border-ink);
 }
 
 .btn-secondary {
-  background-color: transparent;
+  background-color: var(--surface-paper-card);
   color: var(--text-heading);
-  border: 2px solid var(--action-secondary-border);
+  border: 2.5px dashed var(--border-ink); /* Garis putus-putus seperti pola gunting */
 }
 
 .btn-secondary:hover {
   background-color: var(--surface-secondary-hover);
   color: #ffffff;
-  border-color: var(--surface-secondary-hover);
-  transform: translateY(-2px);
+  border-style: solid;
+  transform: translate(-2px, -2px) rotate(1deg);
+  box-shadow: 6px 6px 0px var(--border-ink);
 }
 
-/* Pembungkus & Gambar Foto Hero */
+/* Foto Hero - Gaya Tempelan Polaroid/Sketsa dengan Selotip */
 .hero-media {
   flex: 0 1 360px;
   display: flex;
   justify-content: center;
   align-items: center;
   margin: 0;
+  position: relative;
+  transform: rotate(2deg);
+  transition: transform 0.3s ease;
+}
+
+.hero-media:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+/* Efek Selotip (Tape) di atas foto */
+.hero-media::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  width: 110px;
+  height: 30px;
+  background-color: var(--tape-color);
+  border-left: 2px dotted rgba(43, 43, 43, 0.3);
+  border-right: 2px dotted rgba(43, 43, 43, 0.3);
+  transform: rotate(-3deg);
+  z-index: 2;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .hero-media img,
 .Hero > img {
   width: 100%;
-  max-width: 360px;
-  height: 360px;
+  max-width: 340px;
+  height: 340px;
   object-fit: cover;
   object-position: center top;
-  border-radius: 50%;
-  border: 3px solid #2B2B2B;
-  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+  background-color: var(--surface-paper-card);
+  padding: 12px; /* Bingkai putih seperti foto cetak */
+  border-radius: 48% 52% 46% 54% / 52% 47% 53% 48%; /* Lingkaran gambar tangan */
+  border: 3px solid var(--border-ink);
+  box-shadow: 7px 7px 0px var(--border-ink);
   display: block;
 }
 
-/* ABOUT SECTION */
+/* ABOUT SECTION - Gaya Sticky Notes / Kartu Tempel */
 .about-section {
   max-width: 1100px;
   margin: 0 auto;
@@ -207,11 +266,32 @@ header {
   color: var(--text-body);
 }
 
-.about-section h2 {
+.about-section h2,
+.skills-title {
   text-align: center;
-  font-size: 2rem;
+  font-size: 2.35rem;
   color: var(--text-heading);
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.75rem;
+  position: relative;
+  display: table;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 15px;
+}
+
+/* Efek coretan stabilo di belakang judul section */
+.about-section h2::after,
+.skills-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 100%;
+  height: 14px;
+  background-color: var(--bg-card);
+  z-index: -1;
+  border-radius: 4px 12px 6px 10px;
+  transform: rotate(-1deg);
 }
 
 .about-list {
@@ -222,28 +302,55 @@ header {
 
 .about-card {
   background-color: var(--bg-card);
-  border: 1.5px solid var(--border-about);
-  border-radius: var(--radius-md);
-  padding: 1.75rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.06);
+  border: 2.5px solid var(--border-ink);
+  border-radius: var(--sketch-border-box);
+  padding: 1.85rem;
+  box-shadow: 6px 6px 0px var(--border-ink);
+  position: relative;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Variasi kemiringan kartu agar terasa organik seperti tempelan kertas */
+.about-card:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+.about-card:nth-child(even) {
+  transform: rotate(1.2deg);
+  background-color: var(--surface-paper-card); /* Selang-seling warna kertas */
+}
+
 .about-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.12);
+  transform: translateY(-5px) rotate(0deg);
+  box-shadow: 9px 9px 0px var(--border-ink);
+}
+
+/* Pin/Paku Mading kecil di atas kartu */
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background-color: #A98585;
+  border: 2px solid var(--border-ink);
+  border-radius: 50%;
 }
 
 .about-card h3 {
-  font-size: 1.25rem;
-  margin-top: 0;
+  font-size: 1.4rem;
+  margin-top: 0.5rem;
   margin-bottom: 0.75rem;
   color: var(--accent-color);
+  border-bottom: 2px dashed var(--border-ink);
+  padding-bottom: 0.35rem;
 }
 
 .about-card p {
   color: var(--text-muted);
-  line-height: 1.6;
+  line-height: 1.65;
   margin-top: 0;
   margin-bottom: 0.75rem;
 }
@@ -252,19 +359,12 @@ header {
   margin-bottom: 0;
 }
 
-/* SKILL SECTION */
+/* SKILL SECTION - Gaya Halaman Katalog Sketsa */
 .skills-section {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 3rem 1.5rem;
-  background-color: var(--surface-page);
-}
-
-.skills-title {
-  text-align: center;
-  font-size: 2rem;
-  color: var(--text-heading);
-  margin-bottom: 2rem;
+  padding: 3rem 1.5rem 5rem;
+  background-color: transparent;
 }
 
 .skills-list {
@@ -284,23 +384,26 @@ header {
   display: flex;
   flex-direction: column;
   width: 100%;
-  background-color: var(--bg-card);
-  border: 1.5px solid var(--border-skill);
-  border-radius: var(--radius-md);
+  background-color: var(--surface-paper-card);
+  border: 2.5px solid var(--border-ink);
+  border-radius: var(--sketch-border-box);
+  box-shadow: 6px 6px 0px var(--border-ink);
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .skill-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+  transform: translate(-3px, -4px) rotate(-0.8deg);
+  box-shadow: 9px 9px 0px var(--border-ink);
 }
 
 .skill-media {
-  margin: 0;
+  margin: 12px 12px 0 12px;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background-color: #ffffff;
+  border: 2px solid var(--border-ink);
+  border-radius: 8px 14px 6px 12px;
 }
 
 .skill-image {
@@ -308,22 +411,38 @@ header {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.3s ease;
+}
+
+.skill-card:hover .skill-image {
+  transform: scale(1.05);
 }
 
 .skill-content {
   padding: 1.25rem;
+  /* Garis buku tulis tipis di area deskripsi */
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    rgba(43, 43, 43, 0.12) 28px
+  );
 }
 
 .skill-name {
   margin: 0 0 0.5rem;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   color: var(--text-heading);
+  background-color: var(--bg-card);
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 4px 10px 4px 8px;
 }
 
 .skill-description {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  margin: 0.4rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
   color: var(--text-muted);
 }
 
@@ -376,6 +495,11 @@ header {
 
   .about-list {
     grid-template-columns: 1fr;
+  }
+
+  .about-card:nth-child(odd),
+  .about-card:nth-child(even) {
+    transform: rotate(0deg);
   }
 }
 
