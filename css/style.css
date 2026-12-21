@@ -148,3 +148,133 @@ header {
   border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
   transition: all 0.25s ease-in-out;
 }
+
+/* HERO SECTION */
+.Hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  min-height: 88vh;
+  padding: 4rem var(--container-padding);
+  background-color: transparent;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
+  font-weight: 800;
+  color: var(--text-heading);
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+  text-shadow: 2px 2px 0px rgba(255, 152, 8, 0.5);
+}
+
+.hero-content p {
+  font-size: 1.25rem;
+  color: var(--text-body);
+  line-height: 1.75;
+  margin-bottom: 2.25rem;
+  background-color: var(--surface-paper-card);
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--border-ink);
+  border-radius: var(--sketch-border-box);
+  box-shadow: 5px 5px 0px var(--border-ink);
+}
+
+/* Tombol Aksi Sketsa */
+.hero-actions {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.hero-actions a {
+  display: inline-block;
+  padding: 0.85rem 1.85rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--sketch-border-btn);
+  box-shadow: 4px 4px 0px var(--border-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--action-primary-bg);
+  color: var(--action-primary-text);
+  border: 2.5px solid var(--border-ink);
+}
+
+.btn-primary:hover {
+  background-color: var(--action-primary-hover);
+  transform: translate(-2px, -2px) rotate(-1deg);
+  box-shadow: 6px 6px 0px var(--border-ink);
+}
+
+.btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--border-ink);
+}
+
+.btn-secondary {
+  background-color: var(--surface-paper-card);
+  color: var(--text-heading);
+  border: 2.5px dashed var(--border-ink);
+}
+
+.btn-secondary:hover {
+  background-color: var(--surface-secondary-hover);
+  color: #ffffff;
+  border-style: solid;
+  transform: translate(-2px, -2px) rotate(1deg);
+  box-shadow: 6px 6px 0px var(--border-ink);
+}
+
+/* Foto Hero */
+.hero-media {
+  flex: 0 1 360px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  position: relative;
+  transform: rotate(2deg);
+  transition: transform 0.3s ease;
+}
+
+.hero-media:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.hero-media::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  width: 110px;
+  height: 30px;
+  background-color: var(--tape-color);
+  border-left: 2px dotted rgba(43, 43, 43, 0.3);
+  border-right: 2px dotted rgba(43, 43, 43, 0.3);
+  transform: rotate(-3deg);
+  z-index: 2;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hero-media img,
+.Hero > img {
+  width: 100%;
+  max-width: 340px;
+  height: 340px;
+  object-fit: cover;
+  object-position: center top;
+  background-color: var(--surface-paper-card);
+  padding: 12px;
+  border-radius: 48% 52% 46% 54% / 52% 47% 53% 48%;
+  border: 3px solid var(--border-ink);
+  box-shadow: 7px 7px 0px var(--border-ink);
+  display: block;
+}
