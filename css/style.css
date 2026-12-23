@@ -2,26 +2,27 @@
 
 :root {
   /* Warna Latar */
-  --surface-page: #ECCEA8;
-  --surface-paper-card: #FAF3E6; 
-  --surface-secondary-hover: #A98585;
-  --bg-card: #FF9808;
+  --surface-page: #FEFAF3;
+  --surface-paper-card: #FFFFFF;
+  --surface-secondary-hover: #84A282;
+  --bg-card: #F6E2E9;
 
-  /* Warna Teks  */
-  --text-heading: #2B2B2B;
-  --text-body: #3A3A3A;
-  --text-muted: #242424;
+  /* Warna Teks */
+  --text-heading: #84A282;
+  --text-body: #84A282;
+  --text-muted: #84A282;
 
   /* Warna Tombol */
-  --action-primary-bg: #FF9808;
-  --action-primary-hover: #E08200;
-  --action-primary-text: #2B2B2B;
-  --action-secondary-border: #2B2B2B;
+  --action-primary-bg: #F6E2E9;
+  --action-primary-hover: #EBCFD9;
+  --action-primary-text: #84A282;
+  --action-secondary-border: #84A282;
 
-  /* Warna Border */
-  --border-ink: #2B2B2B;
-  --accent-color: #2B2B2B;
-  --tape-color: rgba(255, 255, 255, 0.55);
+  /* Warna Border & Shadow */
+  --border-ink: #84A282;
+  --accent-color: #84A282;
+  --shadow-color: #B8CFB3;
+  --tape-color: rgba(255, 255, 255, 0.7);
 
   /* Tata Letak */
   --font-heading: 'Architects Daughter', 'Comic Sans MS', cursive, sans-serif;
@@ -29,7 +30,7 @@
   --space-gap: 1.75rem;
   --container-padding: 8%;
 
-  /* Bentuk Garis Tangan  */
+  /* Bentuk Garis Tangan */
   --sketch-border-box: 255px 15px 225px 15px / 15px 225px 15px 255px;
   --sketch-border-btn: 15px 225px 15px 255px / 255px 15px 225px 15px;
 }
@@ -49,7 +50,7 @@ body {
   font-family: var(--font-main);
   font-size: 1.15rem;
   background-color: var(--surface-page);
-  background-image: radial-gradient(rgba(43, 43, 43, 0.22) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(rgba(132, 162, 130, 0.22) 1.5px, transparent 1.5px);
   background-size: 24px 24px;
   color: var(--text-body);
   line-height: 1.65;
@@ -72,10 +73,10 @@ header {
 }
 
 .navbar {
-  background-color: #FF9808;
+  background-color: var(--bg-card);
   padding: 15px 50px;
   border-bottom: 3px solid var(--border-ink);
-  box-shadow: 0 4px 0 rgba(43, 43, 43, 0.2);
+  box-shadow: 0 4px 0 rgba(184, 207, 179, 0.55);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -173,7 +174,7 @@ header {
   color: var(--text-heading);
   line-height: 1.2;
   margin-bottom: 1.25rem;
-  text-shadow: 2px 2px 0px rgba(255, 152, 8, 0.5);
+  text-shadow: 2px 2px 0px var(--shadow-color);
 }
 
 .hero-content p {
@@ -185,7 +186,7 @@ header {
   padding: 1.25rem 1.5rem;
   border: 2px solid var(--border-ink);
   border-radius: var(--sketch-border-box);
-  box-shadow: 5px 5px 0px var(--border-ink);
+  box-shadow: 5px 5px 0px var(--shadow-color);
 }
 
 /* Tombol Aksi Sketsa */
@@ -202,7 +203,7 @@ header {
   font-weight: 700;
   text-decoration: none;
   border-radius: var(--sketch-border-btn);
-  box-shadow: 4px 4px 0px var(--border-ink);
+  box-shadow: 4px 4px 0px var(--shadow-color);
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
 }
 
@@ -215,12 +216,12 @@ header {
 .btn-primary:hover {
   background-color: var(--action-primary-hover);
   transform: translate(-2px, -2px) rotate(-1deg);
-  box-shadow: 6px 6px 0px var(--border-ink);
+  box-shadow: 6px 6px 0px var(--shadow-color);
 }
 
 .btn-primary:active {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px var(--border-ink);
+  box-shadow: 1px 1px 0px var(--shadow-color);
 }
 
 .btn-secondary {
@@ -231,10 +232,10 @@ header {
 
 .btn-secondary:hover {
   background-color: var(--surface-secondary-hover);
-  color: #ffffff;
+  color: #FFFFFF;
   border-style: solid;
   transform: translate(-2px, -2px) rotate(1deg);
-  box-shadow: 6px 6px 0px var(--border-ink);
+  box-shadow: 6px 6px 0px var(--shadow-color);
 }
 
 /* Foto Hero */
@@ -260,11 +261,11 @@ header {
   width: 110px;
   height: 30px;
   background-color: var(--tape-color);
-  border-left: 2px dotted rgba(43, 43, 43, 0.3);
-  border-right: 2px dotted rgba(43, 43, 43, 0.3);
+  border-left: 2px dotted rgba(132, 162, 130, 0.35);
+  border-right: 2px dotted rgba(132, 162, 130, 0.35);
   transform: rotate(-3deg);
   z-index: 2;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgba(184, 207, 179, 0.45);
 }
 
 .hero-media img,
@@ -278,11 +279,11 @@ header {
   padding: 12px;
   border-radius: 48% 52% 46% 54% / 52% 47% 53% 48%;
   border: 3px solid var(--border-ink);
-  box-shadow: 7px 7px 0px var(--border-ink);
+  box-shadow: 7px 7px 0px var(--shadow-color);
   display: block;
 }
 
-/* SECTION GLOBAL*/
+/* SECTION GLOBAL */
 .about-section h2,
 .skills-title,
 .projects-title,
@@ -334,7 +335,7 @@ header {
   border: 2.5px solid var(--border-ink);
   border-radius: var(--sketch-border-box);
   padding: 1.85rem;
-  box-shadow: 6px 6px 0px var(--border-ink);
+  box-shadow: 6px 6px 0px var(--shadow-color);
   position: relative;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -350,7 +351,7 @@ header {
 
 .about-card:hover {
   transform: translateY(-5px) rotate(0deg);
-  box-shadow: 9px 9px 0px var(--border-ink);
+  box-shadow: 9px 9px 0px var(--shadow-color);
 }
 
 .about-card::before {
@@ -361,13 +362,14 @@ header {
   transform: translateX(-50%);
   width: 12px;
   height: 12px;
-  background-color: #A98585;
+  background-color: var(--shadow-color);
   border: 2px solid var(--border-ink);
   border-radius: 50%;
 }
 
 .about-card h3 {
   font-size: 1.4rem;
+  text-align: center;
   margin-top: 0.5rem;
   margin-bottom: 0.75rem;
   color: var(--accent-color);
@@ -414,21 +416,21 @@ header {
   background-color: var(--surface-paper-card);
   border: 2.5px solid var(--border-ink);
   border-radius: var(--sketch-border-box);
-  box-shadow: 6px 6px 0px var(--border-ink);
+  box-shadow: 6px 6px 0px var(--shadow-color);
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .skill-card:hover {
   transform: translate(-3px, -4px) rotate(-0.8deg);
-  box-shadow: 9px 9px 0px var(--border-ink);
+  box-shadow: 9px 9px 0px var(--shadow-color);
 }
 
 .skill-media {
   margin: 12px 12px 0 12px;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   border: 2px solid var(--border-ink);
   border-radius: 8px 14px 6px 12px;
 }
@@ -450,7 +452,7 @@ header {
   background-image: repeating-linear-gradient(
     transparent,
     transparent 27px,
-    rgba(43, 43, 43, 0.12) 28px
+    rgba(132, 162, 130, 0.14) 28px
   );
 }
 
@@ -491,7 +493,7 @@ header {
   background-color: var(--surface-paper-card);
   border: 2.5px solid var(--border-ink);
   border-radius: var(--sketch-border-box);
-  box-shadow: 6px 6px 0px var(--border-ink);
+  box-shadow: 6px 6px 0px var(--shadow-color);
   overflow: hidden;
   position: relative;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -499,14 +501,14 @@ header {
 
 .project-card:hover {
   transform: translate(-3px, -5px) rotate(0.6deg);
-  box-shadow: 9px 9px 0px var(--border-ink);
+  box-shadow: 9px 9px 0px var(--shadow-color);
 }
 
 .project-media {
   margin: 12px 12px 0 12px;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   border: 2px solid var(--border-ink);
   border-radius: 10px 6px 12px 8px;
 }
@@ -532,7 +534,7 @@ header {
   background-image: repeating-linear-gradient(
     transparent,
     transparent 27px,
-    rgba(43, 43, 43, 0.12) 28px
+    rgba(132, 162, 130, 0.14) 28px
   );
 }
 
@@ -583,7 +585,7 @@ header {
   font-size: 0.95rem;
   font-weight: 700;
   border-radius: var(--sketch-border-btn);
-  box-shadow: 3px 3px 0px var(--border-ink);
+  box-shadow: 3px 3px 0px var(--shadow-color);
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
 }
 
@@ -596,21 +598,21 @@ header {
 .btn-project:hover {
   background-color: var(--action-primary-hover);
   transform: translate(-1.5px, -1.5px);
-  box-shadow: 4.5px 4.5px 0px var(--border-ink);
+  box-shadow: 4.5px 4.5px 0px var(--shadow-color);
 }
 
 .btn-project-outline {
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   color: var(--text-heading);
   border: 2px dashed var(--border-ink);
 }
 
 .btn-project-outline:hover {
   background-color: var(--surface-secondary-hover);
-  color: #ffffff;
+  color: #FFFFFF;
   border-style: solid;
   transform: translate(-1.5px, -1.5px);
-  box-shadow: 4.5px 4.5px 0px var(--border-ink);
+  box-shadow: 4.5px 4.5px 0px var(--shadow-color);
 }
 
 /* CONTACTS SECTION */
@@ -630,7 +632,7 @@ header {
   padding: 1rem 1.5rem;
   border: 2px dashed var(--border-ink);
   border-radius: var(--sketch-border-box);
-  box-shadow: 4px 4px 0px var(--border-ink);
+  box-shadow: 4px 4px 0px var(--shadow-color);
 }
 
 .contacts-container {
@@ -644,7 +646,7 @@ header {
   padding: 2rem;
   border: 2.5px solid var(--border-ink);
   border-radius: var(--sketch-border-box);
-  box-shadow: 6px 6px 0px var(--border-ink);
+  box-shadow: 6px 6px 0px var(--shadow-color);
   position: relative;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -658,9 +660,9 @@ header {
   width: 90px;
   height: 24px;
   background-color: var(--tape-color);
-  border-left: 2px dotted rgba(43, 43, 43, 0.3);
-  border-right: 2px dotted rgba(43, 43, 43, 0.3);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-left: 2px dotted rgba(132, 162, 130, 0.35);
+  border-right: 2px dotted rgba(132, 162, 130, 0.35);
+  box-shadow: 0 2px 4px rgba(184, 207, 179, 0.45);
 }
 
 .contacts-info {
@@ -673,14 +675,14 @@ header {
   background-image: repeating-linear-gradient(
     transparent,
     transparent 31px,
-    rgba(43, 43, 43, 0.08) 32px
+    rgba(132, 162, 130, 0.1) 32px
   );
   transform: rotate(0.6deg);
 }
 
 .contact-card:hover {
   transform: translateY(-4px) rotate(0deg);
-  box-shadow: 9px 9px 0px var(--border-ink);
+  box-shadow: 9px 9px 0px var(--shadow-color);
 }
 
 .contact-card h3 {
@@ -705,7 +707,7 @@ header {
   flex-direction: column;
   gap: 0.2rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1.5px dashed rgba(43, 43, 43, 0.35);
+  border-bottom: 1.5px dashed rgba(132, 162, 130, 0.4);
 }
 
 .contact-item:last-child {
@@ -720,10 +722,13 @@ header {
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--text-heading);
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--text-heading);
   font-size: 1.1rem;
   font-weight: 700;
@@ -742,10 +747,19 @@ header {
 }
 
 .contact-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--text-heading);
+}
+
+.contact-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 /* Contact Form */
@@ -773,18 +787,18 @@ header {
   font-family: var(--font-main);
   font-size: 1.1rem;
   color: var(--text-heading);
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   padding: 0.7rem 0.95rem;
   border: 2px solid var(--border-ink);
   border-radius: 10px 6px 12px 8px;
-  box-shadow: 3px 3px 0px var(--border-ink);
+  box-shadow: 3px 3px 0px var(--shadow-color);
   resize: vertical;
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.2s ease;
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: rgba(43, 43, 43, 0.5);
+  color: rgba(132, 162, 130, 0.55);
 }
 
 .form-group input:focus,
@@ -792,7 +806,7 @@ header {
   outline: none;
   border-color: var(--action-primary-hover);
   transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0px var(--border-ink);
+  box-shadow: 5px 5px 0px var(--shadow-color);
 }
 
 .contact-form .btn-primary {
@@ -803,7 +817,7 @@ header {
   font-size: 1.15rem;
   font-weight: 700;
   border-radius: var(--sketch-border-btn);
-  box-shadow: 4px 4px 0px var(--border-ink);
+  box-shadow: 4px 4px 0px var(--shadow-color);
   cursor: pointer;
   margin-top: 0.35rem;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
@@ -813,7 +827,7 @@ header {
 .footer {
   background-color: var(--bg-card);
   border-top: 3px solid var(--border-ink);
-  box-shadow: 0 -4px 0 rgba(43, 43, 43, 0.15);
+  box-shadow: 0 -4px 0 rgba(184, 207, 179, 0.5);
   text-align: center;
   padding: 1.4rem 2rem;
   font-family: var(--font-heading);
@@ -861,10 +875,10 @@ header {
     background-image: repeating-linear-gradient(
       transparent,
       transparent 35px,
-      rgba(43, 43, 43, 0.15) 36px
+      rgba(132, 162, 130, 0.15) 36px
     );
     border-bottom: 3px solid var(--border-ink);
-    box-shadow: 0 6px 0 rgba(43, 43, 43, 0.25);
+    box-shadow: 0 6px 0 rgba(184, 207, 179, 0.55);
     flex-direction: column;
     align-items: center;
     gap: 1.25rem;
